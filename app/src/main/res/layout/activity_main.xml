@@ -6,18 +6,22 @@
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
     android:weightSum="3"
-    android:layout_margin="10dp"
     android:gravity="center"
     android:orientation="vertical"
-    tools:context=".MainActivity">
+    tools:context=".MainActivity"
+    android:background="@drawable/wall1">
 
     <TextView
         android:id="@+id/textview"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.2"
-        android:text="Hello World!"
-        android:textSize="30sp"
+        android:layout_weight="0.3"
+        android:text="What is this Pokémon's name?"
+        android:fontFamily="@font/pokemon_solid"
+        android:textSize="27sp"
+        android:textColor="@color/black"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
         android:gravity="center"
         android:layout_gravity="center_vertical"/>
 
@@ -25,6 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1.8"
+        android:layout_marginHorizontal="10dp"
         android:weightSum="2"
         android:orientation="vertical">
 
@@ -41,13 +46,15 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_margin="10dp">
+                android:layout_margin="10dp"
+                android:background="@drawable/capsule_button">
 
             <ImageView
                 android:id="@+id/image1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="centerCrop"/>
+                android:layout_margin="5dp"
+                android:scaleType="fitCenter"/>
 
              <ProgressBar
                  android:id="@+id/progressBar1"
@@ -64,13 +71,15 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_margin="10dp">
+                android:layout_margin="10dp"
+                android:background="@drawable/capsule_button">
 
                 <ImageView
                     android:id="@+id/image2"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scaleType="centerCrop"/>
+                    android:scaleType="fitCenter"
+                    android:layout_margin="5dp"/>
 
                 <ProgressBar
                     android:id="@+id/progressBar2"
@@ -95,13 +104,15 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:layout_margin="10dp">
+                    android:layout_margin="10dp"
+                    android:background="@drawable/capsule_button">
 
                     <ImageView
                         android:id="@+id/image3"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:scaleType="centerCrop"/>
+                        android:scaleType="fitCenter"
+                        android:layout_margin="5dp"/>
 
                     <ProgressBar
                         android:id="@+id/progressBar3"
@@ -117,13 +128,15 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:layout_margin="10dp">
+                    android:layout_margin="10dp"
+                    android:background="@drawable/capsule_button">
 
                     <ImageView
                         android:id="@+id/image4"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:scaleType="centerCrop"/>
+                        android:scaleType="fitCenter"
+                        android:layout_margin="5dp"/>
 
                     <ProgressBar
                         android:id="@+id/progressBar4"
@@ -142,7 +155,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_weight="0.9"
         android:weightSum="2"
         android:orientation="vertical">
 
@@ -154,23 +167,31 @@
             android:orientation="horizontal"
             android:paddingTop="60dp">
 
-        <Button
+        <com.example.pokequest.dataModel.PokeButton
             android:id="@+id/button1"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:layout_weight="1"
-            android:layout_margin="5dp"
+            android:layout_marginLeft="15dp"
+            android:layout_marginRight="5dp"
             android:text=""
-            android:textSize="18sp"/>
+            android:textSize="18sp"
+            android:tag="button1"
+            android:backgroundTint="@color/white_alpha"
+            android:backgroundTintMode="src_over"/>
 
-        <Button
+        <com.example.pokequest.dataModel.PokeButton
             android:id="@+id/button2"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:layout_weight="1"
-            android:layout_margin="5dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginLeft="5dp"
             android:text=""
-            android:textSize="18sp"/>
+            android:textSize="18sp"
+            android:tag="button2"
+            android:backgroundTint="@color/white_alpha"
+            android:backgroundTintMode="src_over"/>
 
         </LinearLayout>
 
@@ -183,25 +204,32 @@
             android:layout_gravity="center"
             android:paddingBottom="60dp">
 
-            <Button
+            <com.example.pokequest.dataModel.PokeButton
                 android:id="@+id/button3"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
                 android:layout_weight="1"
-                android:layout_gravity="center"
-                android:layout_margin="5dp"
+                android:layout_marginLeft="15dp"
+                android:layout_marginRight="5dp"
                 android:text=""
-                android:textSize="18sp"/>
+                android:textSize="18sp"
+                android:tag="button3"
+                android:backgroundTint="@color/white_alpha"
+                android:backgroundTintMode="src_over"/>
 
-            <Button
+            <com.example.pokequest.dataModel.PokeButton
                 android:id="@+id/button4"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
                 android:layout_weight="1"
-                android:layout_gravity="center"
-                android:layout_margin="5dp"
+                android:layout_marginRight="15dp"
+                android:layout_marginLeft="5dp"
                 android:text=""
-                android:textSize="18sp"/>
+                android:textSize="18sp"
+                android:tag="button4"
+                android:background="@drawable/capsule_button"
+                android:backgroundTint="@color/white_alpha"
+                android:backgroundTintMode="src_over"/>
 
             </LinearLayout>
 

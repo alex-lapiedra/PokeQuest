@@ -1,19 +1,26 @@
 package com.example.pokequest;
 
+import android.content.DialogInterface;
+import android.graphics.Color;
+import android.nfc.Tag;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.pokequest.dataModel.PokeAPI;
+import com.example.pokequest.dataModel.PokeButton;
 import com.example.pokequest.dataModel.Pokedex;
 import com.example.pokequest.dataModel.Pokemon;
 import com.squareup.picasso.Picasso;
@@ -26,12 +33,11 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements View.OnClickListener {
     private final int MAX_ID = 900;
     Pokedex pokedex;
     Pokemon pokemon;
-    int winID;
-    ArrayList<Button> buttons = new ArrayList<>(4);
+    ArrayList<PokeButton> buttons = new ArrayList<>(4);
     ArrayList<ImageView> imageviews = new ArrayList<>(4);
     ArrayList<ProgressBar> progressbars = new ArrayList<>(4);
 
@@ -116,19 +122,26 @@ public class MainActivity extends AppCompatActivity {
         progressbars.add(findViewById(R.id.progressBar2));
         progressbars.add(findViewById(R.id.progressBar3));
         progressbars.add(findViewById(R.id.progressBar4));
+
+        for( Button button : buttons ) {
+            button.setOnClickListener(this);
+        }
     }
 
     private void resetViews() {
-        for(ImageView imageView : imageviews ) {
+        for( ImageView imageView : imageviews ) {
             imageView.setImageDrawable(null);
         }
 
-        for(ProgressBar progressBar : progressbars) {
+        for( ProgressBar progressBar : progressbars ) {
             progressBar.setVisibility(ImageView.VISIBLE);
         }
 
-        for(Button button : buttons) {
+        for( Button button : buttons ) {
             button.setText(null);
+            button.setTextColor(getResources().getColor(R.color.black, null));
+            button.setBackground(getResources().getDrawable(R.drawable.capsule_button, null));
+            button.setTypeface(ResourcesCompat.getFont(this, R.font.pokemon_hollow));
         }
     }
 
@@ -144,25 +157,27 @@ public class MainActivity extends AppCompatActivity {
         Picasso.get().load(pokemon.sprites.frontShiny).into(imageviews.get(2));
         Picasso.get().load(pokemon.sprites.backShiny).into(imageviews.get(3));
 
-        for(ProgressBar progressBar : progressbars) {
+        for (ProgressBar progressBar : progressbars) {
             progressBar.setVisibility(ImageView.INVISIBLE);
         }
 
-        for(Button button : buttons) {
-            int randomId = getRandomID();
+        for (PokeButton button : buttons) {
+            int randomIdx = getRandomID();
 
-            while (pokemon.id == randomId) {
-                randomId = getRandomID();
+            while (pokemon.id == randomIdx) {
+                randomIdx = getRandomID();
             }
 
-            button.setText(pokedex.results.get(randomId).name);
+            button.setText(pokedex.results.get(randomIdx).name);
+            button.pokemonID = randomIdx + 1;
         }
 
         double random = Math.random();
-        winID = (int)(random * 10);
-        winID = winID % 4;
+        int winIdx = (int) (random * 10);
+        winIdx = winIdx % 4;
 
-        buttons.get(winID).setText(pokemon.name);
+        buttons.get(winIdx).setText(pokemon.name);
+        buttons.get(winIdx).pokemonID = pokemon.id;
     }
 
     private int getRandomID() {
@@ -173,4 +188,64 @@ public class MainActivity extends AppCompatActivity {
         return randomID;
     }
 
+    @Override
+    public void onClick(View v) {
+        PokeButton tappedButton;
+
+        if ( v.getTag().equals("button1") ) {
+            tappedButton = buttons.get(0);
+        }
+        else if ( v.getTag().equals("button2") ) {
+            tappedButton = buttons.get(1);
+        }
+        else if ( v.getTag().equals("button3") ) {
+            tappedButton = buttons.get(2);
+        }
+        else if ( v.getTag().equals("button4") ) {
+            tappedButton = buttons.get(3);
+        }
+        else { tappedButton = null; }
+
+        if(tappedButton != null) {
+            if (tappedButton.pokemonID == pokemon.id) {
+                Log.d("win","Has acertado");
+                showMessage(true);
+                tappedButton.setBackground(getResources().getDrawable(R.drawable.capsule_button_green, null));
+            }
+            else {
+                Log.d("win","Has fallado anacardo");
+                showMessage(false);
+                tappedButton.setBackground(getResources().getDrawable(R.drawable.capsule_button_red, null));
+                for (PokeButton button : buttons) {
+                    if (button.pokemonID == pokemon.id) {
+                        button.setBackground(getResources().getDrawable(R.drawable.capsule_button_green, null));
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private void showMessage(Boolean won) {
+        String message = "";
+
+        if(won) {
+           message = "Great! You have guessed this Pokémon's name. Do you want to try again?";
+        }
+        else {
+            message = "Oh, no. This Pokémon is " + pokemon.name + ". Do you want try again?";
+        }
+
+        AlertDialog alertDialog = new AlertDialog.Builder(MainActivity.this).create();
+        alertDialog.setTitle("Poké Quest");
+        alertDialog.setMessage(message);
+        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "OK",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        preparePokemon();
+                    }
+                });
+        alertDialog.show();
+    }
 }
