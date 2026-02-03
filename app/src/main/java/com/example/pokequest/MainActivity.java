@@ -8,6 +8,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -37,6 +38,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private final int MAX_ID = 900;
     Pokedex pokedex;
     Pokemon pokemon;
+    int actualBgndIndex = 0;
     ArrayList<PokeButton> buttons = new ArrayList<>(4);
     ArrayList<ImageView> imageviews = new ArrayList<>(4);
     ArrayList<ProgressBar> progressbars = new ArrayList<>(4);
@@ -143,11 +145,33 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             button.setBackground(getResources().getDrawable(R.drawable.capsule_button, null));
             button.setTypeface(ResourcesCompat.getFont(this, R.font.pokemon_hollow));
         }
+        changeWallpaper();
     }
 
     private void preparePokemon() {
         resetViews();
-        getPokemonDetail(getRandomID());
+        getPokemonDetail(getRandomID(900));
+    }
+
+    private void changeWallpaper() {
+        int[] wallpapers = {
+                R.drawable.wall1,
+                R.drawable.wall2,
+                R.drawable.wall3,
+                R.drawable.wall4,
+                R.drawable.wall5,
+                R.drawable.wall6
+        };
+        int wIdx;
+
+        do {
+            wIdx = getRandomID(6);
+        } while(actualBgndIndex == wIdx);
+
+        int finalID = wallpapers[wIdx];
+        LinearLayout mainLayout = findViewById(R.id.main);
+        mainLayout.setBackground(getResources().getDrawable(finalID,null));
+        actualBgndIndex = wIdx;
     }
 
     private void drawPokemon() {
@@ -162,10 +186,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         }
 
         for (PokeButton button : buttons) {
-            int randomIdx = getRandomID();
+            int randomIdx = getRandomID(900);
 
             while (pokemon.id == randomIdx) {
-                randomIdx = getRandomID();
+                randomIdx = getRandomID(900);
             }
 
             button.setText(pokedex.results.get(randomIdx).name);
@@ -180,10 +204,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         buttons.get(winIdx).pokemonID = pokemon.id;
     }
 
-    private int getRandomID() {
+    private int getRandomID(int elements) {
         double random = Math.random();
         int randomID = (int)(random * 1000);
-        randomID = randomID % 900;
+        randomID = randomID % elements;
 
         return randomID;
     }
